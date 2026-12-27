@@ -1,0 +1,246 @@
+/* Naomi blir farlig. Filt, malte treskilt, messing og en slitt filmkopi. */
+:root {
+  --red: #96231d; --deep: #5a1315; --mustard: #e0a92e; --green: #173b2e; --cream: #f6e9ca; --ink: #1c1310; --brass: #c4933f; --wood: #2b1a12;
+  --display: Caprasimo, "Cooper Black", Georgia, serif; --body: "Alegreya Sans", "Gill Sans", "Trebuchet MS", sans-serif;
+  --l: max(20px, env(safe-area-inset-left)); --r: max(20px, env(safe-area-inset-right)); --t: max(18px, env(safe-area-inset-top)); --b: max(18px, env(safe-area-inset-bottom));
+  /* Treverk og filt: støy tegnet av nettleseren selv, ingen bildefiler. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='160'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .5' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -.62'/%3E%3C/filter%3E%3Crect width='320' height='160' filter='url(%23a)' opacity='.55'/%3E%3C/svg%3E");
+  --fuzz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 -.55'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23a)' opacity='.6'/%3E%3C/svg%3E");
+  --lint: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='a'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.5 -.55'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23a)' opacity='.16'/%3E%3C/svg%3E");
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: var(--ink); overscroll-behavior: none; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+
+/* Grunnlaget: laget dekker alt, men slipper musa gjennom. Bare knapper tar imot. */
+#ui { position: fixed; inset: 0; overflow: hidden; pointer-events: none; font: 400 17px/1.3 var(--body); color: var(--cream); user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+#ui > * { position: absolute; }
+#ui h1, #ui h2, #ui h3, #ui p, #ui ul, #ui dl, #ui dd { margin: 0; padding: 0; }
+#ui h1, #ui h2, #ui h3 { font-family: var(--display); font-weight: 400; line-height: 1.05; }
+#ui [hidden] { display: none !important; }
+#ui button { font: inherit; color: inherit; border: 0; padding: 0; background: none; cursor: pointer; pointer-events: auto; touch-action: none; }
+#ui button:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; box-shadow: 0 0 0 3px var(--ink); }
+:where(#ui) svg { display: block; fill: currentColor; }
+:where(#ui) svg .line { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+:where(#ui) svg .ink { fill: none; stroke: var(--hole, var(--cream)); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+:where(#ui) svg .inkf { fill: var(--hole, var(--cream)); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Tastekapsler i messing. */
+kbd { display: inline-grid; place-items: center; min-width: 25px; height: 25px; padding: 0 7px; font: 800 14px/1 var(--body); color: var(--ink); background: var(--mustard); border-radius: 6px 5px 7px 5px; box-shadow: inset 0 -3px 0 #a2701d, 0 1px 0 var(--ink); white-space: nowrap; }
+
+/* Kattesyn, treff og snakkebobler. */
+.vision { inset: 0; opacity: 0; transition: opacity .3s; background: radial-gradient(ellipse 62% 74% at 50% 50%, rgba(226, 190, 70, .1) 0 45%, rgba(10, 36, 26, .62) 82%, rgba(5, 14, 11, .92)); }
+.seeing .vision { opacity: 1; }
+.hurt { inset: 0; opacity: 0; box-shadow: inset 0 0 90px 30px rgba(150, 20, 16, .95); color: rgba(150, 25, 20, .75); display: grid; place-items: center; }
+.hurt svg { height: 62%; }
+.hurt.on { animation: hurt .6s ease-out; }
+@keyframes hurt { 0%, 25% { opacity: 1; } 100% { opacity: 0; } }
+.bubbles { inset: 0; }
+.bubble { position: absolute; left: 0; top: 0; width: max-content; max-width: 210px; padding: 6px 12px 7px; font-size: 16px; font-weight: 700; line-height: 1.18; text-align: center; color: var(--ink); background: var(--cream); border-radius: 16px 13px 17px 12px / 13px 16px 12px 17px; box-shadow: 0 2px 0 rgba(28, 19, 16, .55); will-change: transform; }
+
+/* HUD: alt ligger langs kanten, i flyt, så ingenting kan havne oppå noe annet. */
+.hud { inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: var(--t) var(--r) var(--b) var(--l); transition: opacity .25s; }
+.hud-off .hud, .menu-open .hud, .hud-off .bubbles, .menu-open .bubbles { opacity: 0; visibility: hidden; }
+.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr); gap: 18px; align-items: start; }
+.bot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, auto) minmax(0, 1fr); grid-template-areas: "card . ." "stat mid pad"; gap: 14px 18px; align-items: end; }
+.talking .bot { visibility: hidden; }
+
+/* Oppdragsskiltet: emaljert stasjonsskilt med to skruer. */
+.sign { position: relative; width: fit-content; max-width: 330px; padding: 13px 26px 14px 24px; background: var(--grain), var(--green); border-radius: 7px 9px 6px 10px; box-shadow: inset 0 0 0 3px var(--green), inset 0 0 0 5px var(--cream), 0 4px 0 #0b1f18, 0 8px 16px rgba(0, 0, 0, .35); transform: rotate(-.7deg); }
+.sign::before, .sign::after { content: ""; position: absolute; top: calc(50% - 4px); width: 7px; height: 7px; border-radius: 50%; background: var(--brass); box-shadow: 0 1px 0 #000; }
+.sign::before { left: 10px; } .sign::after { right: 10px; }
+.quest h2 { font-size: 23px; color: var(--cream); }
+.quest p { margin-top: 3px !important; font-size: 17px; line-height: 1.2; }
+.count { display: flex; align-items: center; gap: 9px; margin-top: 7px; }
+.tokens { display: flex; gap: 2px; }
+.leash { position: relative; width: 25px; height: 25px; }
+.leash svg { width: 100%; }
+.leash .loop { fill: none; stroke: var(--mustard); stroke-width: 2.8; stroke-linecap: round; }
+.leash .tag { fill: var(--cream); }
+.leash .snip { fill: none; stroke: var(--cream); stroke-width: 1.6; }
+.leash svg + svg, .leash.is-cut svg:first-child { display: none; }
+.leash.is-cut svg + svg { display: block; animation: snap .4s ease-out; }
+.leash.is-cut .loop { stroke: #e0604c; }
+@keyframes snap { 0% { transform: scale(1.7) rotate(-18deg); } }
+.num { font-weight: 800; font-size: 16px; white-space: nowrap; }
+
+/* Ni liv, nivåmerket og garntråden, på et mørkt trebrett. */
+.stat { grid-area: stat; width: fit-content; display: flex; align-items: center; gap: 12px; padding: 9px 15px 9px 9px; background: var(--grain), var(--wood); border-radius: 34px 12px 14px 32px; box-shadow: 0 3px 0 #120a07, 0 7px 14px rgba(0, 0, 0, .35); }
+.medal { flex: none; width: 58px; height: 58px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--ink); background: var(--mustard); border-radius: 50% 48% 51% 49%; box-shadow: inset 0 0 0 3px var(--mustard), inset 0 0 0 4.5px #8a5d18; }
+.medal small { font-size: 13px; font-weight: 800; line-height: 1; } .medal b { font: 400 25px/.95 var(--display); }
+.lives { display: flex; gap: 2px; }
+.head { width: 24px; height: 24px; }
+.head svg { width: 100%; }
+.head .fur { fill: var(--cream); } .head .face { fill: var(--ink); }
+.head svg + svg, .head.gone svg:first-child { display: none; }
+.head.gone svg + svg { display: block; animation: snap .45s ease-out; }
+.head.gone .fur { fill: none; stroke: #a08a70; stroke-width: 1.4; } .head.gone .cross { fill: none; stroke: #a08a70; stroke-width: 1.4; stroke-linecap: round; }
+.lives.last .head:not(.gone) .fur { fill: #ef7a5e; }
+.xprow { display: flex; align-items: center; gap: 9px; margin-top: 5px; }
+.yarn { flex: 1; width: 100px; height: 14px; }
+.yarn path { fill: none; stroke-width: 4.5; stroke-linecap: round; }
+.yarn .under { stroke: #5e4330; } .yarn .thread { stroke: #e2523f; stroke-dasharray: 100 110; stroke-dashoffset: 100; transition: stroke-dashoffset .5s; }
+.xpnum { min-width: 44px; font-size: 14px; font-weight: 700; text-align: right; }
+
+/* Drapsknappene: utskårne brikker. Hengelås viser nivået som mangler. */
+.pad { grid-area: pad; justify-self: end; }
+.kills { display: flex; gap: 4px; padding: 9px 10px 8px; background: var(--grain), var(--wood); border-radius: 13px 15px 12px 16px; box-shadow: 0 3px 0 #120a07, 0 7px 14px rgba(0, 0, 0, .35); }
+.kill { position: relative; width: 86px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.kills .face { position: relative; display: grid; place-items: center; width: 50px; height: 50px; overflow: hidden; color: var(--ink); background: var(--cream); border-radius: 47% 53% 50% 50% / 52% 48% 53% 47%; }
+.kill:nth-child(even) .face { border-radius: 53% 47% 49% 51% / 48% 53% 47% 52%; }
+.face .ic { width: 32px; }
+.kill > kbd { position: absolute; top: -3px; right: 5px; min-width: 22px; height: 22px; padding: 0 5px; }
+.kname { font-size: 14px; font-weight: 700; line-height: 1.05; text-align: center; text-wrap: balance; }
+.cd { position: absolute; inset: 0; border-radius: inherit; background: conic-gradient(rgba(28, 19, 16, .72) var(--cd, 0deg), transparent 0); opacity: 0; }
+.wait .cd { opacity: 1; } .tb .cd { background: conic-gradient(rgba(28, 19, 16, .55) var(--cd, 0deg), transparent 0); }
+.locked { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; font-weight: 800; font-size: 17px; color: var(--cream); background: #4a3426; }
+.locked .ic { width: 22px; }
+.kill.off .locked { display: flex; } .kill.off .kname { color: #cbb795; } .kill.off > kbd { display: none; } .kill.off { cursor: default !important; }
+.kill.down .face, .tb.down { transform: scale(.92); }
+
+/* Mellomromstasten tegnes som en liten bøyle, ordet er for langt. */
+kbd.bar { font-size: 0; } kbd.bar::before { content: ""; width: 17px; height: 6px; margin-top: 3px; border: solid var(--ink); border-width: 0 2.5px 2.5px; }
+
+/* Midten øverst: hvem hun sikter på, formannens livskraft og nytt nivå. */
+.centre { display: flex; flex-direction: column; align-items: center; gap: 10px; min-width: 0; }
+.target, .boss, .banner { display: none; }
+.target.on { display: flex; flex-direction: column; align-items: center; max-width: 380px; padding: 6px 18px 7px; text-align: center; color: var(--ink); background: var(--lint), var(--cream); border-radius: 4px 7px 5px 8px; box-shadow: 0 3px 0 #a58f63; }
+.target b { font: 400 19px/1.1 var(--display); } .target span { font-size: 16px; line-height: 1.15; }
+.has-boss .target, .target:has(~ .banner.on) { display: none; }
+.boss.on { display: block; width: min(420px, 100%); min-width: 240px; padding: 8px 16px 12px; text-align: center; background: var(--grain), var(--deep); border-radius: 6px 9px 7px 10px; box-shadow: inset 0 0 0 2px var(--mustard), 0 4px 0 #2d0809; }
+.boss b { font: 400 20px/1.15 var(--display); }
+.bossbar { position: relative; height: 13px; margin-top: 5px; background: var(--ink); border-radius: 7px; overflow: hidden; }
+.bossbar i { position: absolute; inset: 0; } .bossbar i::before { content: ""; position: absolute; inset: 0; background: var(--mustard); transform-origin: left; transform: scaleX(var(--v, 1)); transition: transform .4s; }
+.bossbar s { position: absolute; z-index: 1; top: 0; bottom: 0; width: 3px; left: 33.3%; background: var(--ink); } .bossbar s + s { left: 66.6%; }
+
+/* Nytt nivå: en filtvimpel som faller ned og blir borte igjen. */
+.banner.on { display: block; animation: drop 4.6s both; filter: drop-shadow(0 4px 0 rgba(28, 19, 16, .5)); }
+.bannerin { max-width: 400px; padding: 11px 28px 22px; text-align: center; color: var(--ink); background: var(--lint), var(--mustard); --m: linear-gradient(#000 0 0) top / 100% calc(100% - 9px) no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / 18px 9.5px round no-repeat; -webkit-mask: var(--m); mask: var(--m); }
+.banner h2 { font-size: 32px; } .banner p { font-size: 18px; font-weight: 700; line-height: 1.15; }
+.banner .new { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: 5px !important; font-weight: 800; color: var(--deep); }
+.new .ic { width: 24px; } .new kbd { background: var(--cream); box-shadow: inset 0 -3px 0 #bda878; }
+@keyframes drop { 0% { transform: translateY(-140%) rotate(-3deg); } 7% { transform: translateY(6px) rotate(1deg); } 11%, 92% { transform: none; opacity: 1; } 100% { transform: translateY(-30px); opacity: 0; } }
+
+/* Øyet: pupillen vokser når noen er i ferd med å oppdage henne. */
+.right { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.alert { display: flex; visibility: hidden; align-items: center; gap: 11px; padding: 8px 15px 8px 11px; background: var(--grain), var(--wood); border-radius: 26px 12px 13px 25px; box-shadow: 0 3px 0 #120a07; }
+.alert.on { visibility: inherit; }
+.eye { width: 50px; flex: none; } .eye .lid { fill: var(--mustard); } .eye .pup { fill: var(--ink); }
+.alertcol span { display: block; font-size: 16px; font-weight: 800; line-height: 1.1; white-space: nowrap; }
+.alertbar { height: 7px; margin-top: 5px; background: #5e4330; border-radius: 4px; overflow: hidden; } .alertbar i { display: block; height: 100%; background: var(--mustard); transform-origin: left; }
+.alert.hot { background: var(--grain), var(--red); } .hot .eye .lid { fill: var(--cream); } .hot .alertbar i { background: var(--cream); } .hot .alertbar { background: var(--deep); }
+.pausebtn { width: 46px; height: 46px; display: grid; place-items: center; color: var(--cream); background: var(--wood) !important; border-radius: 12px 14px 11px 15px; box-shadow: 0 3px 0 #120a07; } .pausebtn .ic { width: 26px; }
+
+/* Midten nederst: tasten akkurat nå, og korte beskjeder. */
+.mid { grid-area: mid; display: flex; flex-direction: column; align-items: center; gap: 9px; min-width: 0; }
+#ui .prompt { display: none; align-items: center; gap: 10px; min-height: 44px; padding: 6px 18px 6px 10px; text-align: left; font-size: 18px; font-weight: 700; line-height: 1.15; color: var(--cream); background: var(--grain), var(--red); border-radius: 9px 12px 8px 13px; box-shadow: 0 3px 0 var(--deep), 0 6px 14px rgba(0, 0, 0, .35); }
+#ui .prompt.on { display: flex; }
+.toast { display: none; max-width: 420px; padding: 7px 16px; font-size: 17px; font-weight: 700; line-height: 1.2; text-align: center; background: var(--ink); border-radius: 5px 8px 6px 9px; }
+.toast.on { display: block; animation: show 3s both; }
+
+/* Siste ord: et mellomtekstkort fra stumfilmen. */
+.card { grid-area: card; display: none; width: fit-content; max-width: 330px; padding: 13px 20px 14px; background: var(--fuzz), #14100e; border: 2px solid var(--cream); outline: 6px solid #14100e; margin: 6px; border-radius: 3px; }
+.card.on { display: block; animation: show 3.8s both; }
+.card b { display: block; font-size: 16px; font-weight: 700; color: #dcc9a0; } .card q { display: block; margin: 2px 0 5px; font: 400 21px/1.15 var(--display); quotes: "«" "»"; } .card span { font-size: 16px; font-weight: 700; color: var(--mustard); }
+@keyframes show { 0% { opacity: 0; transform: translateY(12px); } 6%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* Replikkpanelet: et malt brett med navneskilt. Fortelleren får filmkort i stedet. */
+.say { visibility: hidden; left: 50%; bottom: var(--b); width: min(780px, 100% - 32px); min-height: 124px; padding: 32px 30px 20px; transform: translateX(-50%); background: var(--grain), var(--deep); border-radius: 9px 13px 10px 14px; box-shadow: inset 0 0 0 4px var(--deep), inset 0 0 0 6px var(--mustard), 0 5px 0 #2b0809, 0 12px 26px rgba(0, 0, 0, .4); }
+.talking .say { visibility: visible; } .menu-open .say { visibility: hidden; }
+.who { position: absolute; left: 24px; top: -17px; padding: 5px 18px 7px; font: 400 22px/1.1 var(--display); color: var(--ink); background: var(--mustard); border-radius: 6px 9px 5px 8px; box-shadow: 0 3px 0 rgba(0, 0, 0, .45); transform: rotate(-1.4deg); }
+[data-who="Naomi"] .who { color: var(--cream); background: #c03a2b; } [data-who="Mons"] .who { color: var(--cream); background: #56605a; } [data-who="Formannen"] .who { color: var(--cream); background: #246048; }
+.speech { font-size: 23px; font-weight: 700; line-height: 1.25; padding-right: 34px !important; text-wrap: balance; } .rest { visibility: hidden; }
+.more { position: absolute; right: 18px; bottom: 15px; visibility: hidden; } .ready .more { visibility: inherit; animation: nod 1s infinite alternate ease-in-out; }
+@keyframes nod { to { transform: translateY(4px); } }
+[data-who="Forteller"] { background: var(--fuzz), #14100e; box-shadow: inset 0 0 0 6px #14100e, inset 0 0 0 8px var(--cream), 0 12px 26px rgba(0, 0, 0, .4); display: grid; align-items: center; padding-top: 24px; }
+[data-who="Forteller"] .who { display: none; } [data-who="Forteller"] .speech { text-align: center; padding: 0 34px !important; font: 400 22px/1.3 var(--display); }
+
+/* Irisen lukker bildet som i en gammel film. */
+.iris { --r: 0px; inset: 0; display: none; background: radial-gradient(circle at 50% 50%, transparent var(--r), #0b0706 calc(var(--r) + 3px)); } .iris.on { display: block; } .iris.calm { background: #0b0706; }
+
+/* Menyer: filt klippet med taggsaks, sydd kant. */
+.menus { inset: 0; } .menu { position: absolute; inset: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 14px; pointer-events: auto; outline: none; }
+.menu:not(.title) { background: rgba(20, 11, 8, .62); } .menu[inert] { visibility: hidden; } .title[inert] { visibility: visible; }
+.felt { position: relative; background: var(--fuzz), var(--red); }
+.felt::after { content: ""; position: absolute; inset: 19px; border: 2px dashed var(--mustard); border-radius: 6px; pointer-events: none; }
+.sheet { display: flex; flex-direction: column; gap: 14px; width: min(860px, 100%); max-height: 100%; padding: 42px 46px 40px;
+  --c: linear-gradient(#000 0 0) center / calc(100% - 19px) calc(100% - 19px) no-repeat, conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) top / 20px 10px round no-repeat, conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) bottom / 20px 10px round no-repeat, conic-gradient(from 45deg at 0 50%, #000 90deg, transparent 0) left / 10px 20px no-repeat round, conic-gradient(from 225deg at 100% 50%, #000 90deg, transparent 0) right / 10px 20px no-repeat round; -webkit-mask: var(--c); mask: var(--c); }
+.sheet.small { width: min(440px, 100%); }
+.sheet h2 { font-size: 38px; } .sheet h3 { margin: 16px 0 6px !important; font-size: 22px; color: #ffd06a; } .lead { font-size: 19px; line-height: 1.3; }
+.scroll { min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; scrollbar-color: var(--mustard) transparent; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; } .col { display: flex; flex-direction: column; gap: 11px; }
+#ui .btn { position: relative; z-index: 1; min-height: 50px; padding: 9px 24px 11px; font-size: 19px; font-weight: 800; line-height: 1.1; color: var(--cream); background: var(--deep); border-radius: 9px 12px 8px 13px; box-shadow: 0 4px 0 #2b0809; touch-action: manipulation; }
+#ui .btn.main { font: 400 22px/1.1 var(--display); color: var(--ink); background: var(--mustard); box-shadow: 0 4px 0 #8f6116; }
+#ui .btn:hover { filter: brightness(1.1); } #ui .btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #2b0809; }
+.keys { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 9px 26px; margin-top: 14px !important; } h3 + .keys { margin-top: 0 !important; }
+.keys li { display: flex; align-items: center; gap: 12px; min-width: 0; } .caps { flex: none; display: flex; gap: 3px; min-width: 112px; } .caps .ic { width: 32px; height: 32px; --hole: var(--red); }
+.what { min-width: 0; line-height: 1.15; } .what b { display: block; font-weight: 800; font-size: 18px; } .what span { font-size: 16px; }
+.touch .caps { min-width: 34px; } #ui .lead { text-wrap: pretty; }
+
+/* Tittelen: filtplakat til venstre, Naomi selv til høyre. */
+.title { padding: 0; place-items: stretch start; }
+.poster { width: 47vw; display: flex; flex-direction: column; justify-content: center; gap: 2.6vh; padding: 34px 48px 34px max(48px, env(safe-area-inset-left)); --c: linear-gradient(#000 0 0) left / calc(100% - 13px) 100% no-repeat, conic-gradient(from 225deg at 100% 50%, #000 90deg, transparent 0) right / 14px 28px no-repeat round; -webkit-mask: var(--c); mask: var(--c); }
+.poster::after { inset: -4px 25px -4px -4px; border-radius: 0; }
+.poster h1 { --s: min(11.6vw, 25vh); font-size: var(--s); line-height: .84; color: var(--cream); text-shadow: .035em .045em 0 var(--deep); letter-spacing: -.01em; }
+.poster h1 > span { display: block; } .poster h1 span span { display: inline-block; transform: rotate(calc((var(--i) - 2) * 1.6deg)) translateY(calc((var(--i) - 2) * (var(--i) - 2) * .012em)); }
+.poster .w2 { font-size: .46em; line-height: .95; margin-left: 1.5em; color: var(--cream); } .poster .w3box { position: relative; width: fit-content; } .w3 { font-size: 1.1em; }
+.poster .claws { position: absolute; right: -4%; top: -6%; height: 122%; color: var(--deep); }
+.best { font-size: 18px; font-weight: 700; color: #ffd98a; }
+
+/* Slutt og nederlag. */
+.film { width: min(620px, 100%); display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 40px 34px; text-align: center; background: var(--fuzz), #14100e; border: 3px double var(--cream); border-width: 7px; border-radius: 4px; } .film h2 { font-size: clamp(34px, 6vw, 54px); } .film .row { margin-top: 8px; }
+.menu.over { background: rgba(8, 5, 4, .84); }
+.board { display: grid; padding: 6px 18px !important; background: var(--ink); border-radius: 5px; } .board div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; } .board div + div { border-top: 2px solid #3b2a20; }
+.board dt { font-size: 19px; font-weight: 700; } .board dd { font: 400 23px/1.1 var(--display); color: var(--mustard); }
+
+/* Tommelstyring. Feltene finnes bare på berøringsskjerm. */
+.look, .stickzone { display: none; touch-action: none; }
+.touch:not(.hud-off):not(.talking):not(.menu-open) .look, .touch:not(.hud-off):not(.talking):not(.menu-open) .stickzone { display: block; pointer-events: auto; }
+.look { inset: 0; } .stickzone { left: 0; bottom: 0; width: 44%; height: 46%; }
+.stick { position: absolute; left: var(--l); bottom: calc(var(--b) + 8px); width: 116px; height: 116px; border-radius: 50%; background: rgba(43, 26, 18, .62); box-shadow: inset 0 0 0 3px rgba(246, 233, 202, .75); }
+.stick i { position: absolute; inset: 31px; border-radius: 50%; background: var(--mustard); box-shadow: inset 0 0 0 3px #8a5d18; } .stick.down { background: rgba(43, 26, 18, .8); }
+.touch { --l: max(12px, env(safe-area-inset-left)); --r: max(12px, env(safe-area-inset-right)); --t: max(10px, env(safe-area-inset-top)); --b: max(12px, env(safe-area-inset-bottom)); }
+.touch .pad { display: grid; grid-template-columns: repeat(4, 50px); gap: 6px; } .touch .kills { display: contents; }
+.touch .kill { width: 50px; height: 50px; } .touch .kill > kbd, .touch .kname { display: none; }
+#ui .tb { position: relative; overflow: hidden; height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 14px; font-weight: 800; line-height: 1; background: var(--wood); --hole: var(--wood); border-radius: 12px 14px 11px 15px; box-shadow: 0 2px 0 #120a07; } .tb .ic { width: 25px; }
+#ui .tb.wide { grid-column: span 2; height: 58px; font-size: 16px; } #ui .tb.leap { background: var(--red); --hole: var(--red); } #ui .tb.held { color: var(--ink); background: var(--mustard); --hole: var(--mustard); }
+.touch .top { grid-template-columns: 290px minmax(0, 1fr) auto; gap: 10px; } .touch .left { display: flex; flex-direction: column; gap: 9px; align-items: flex-start; }
+.touch .bot { grid-template-columns: 122px minmax(0, 1fr) auto; grid-template-areas: ". card pad" ". mid pad"; grid-template-rows: 1fr auto; gap: 8px 14px; } .touch .card { justify-self: center; } .touch .prompt kbd { display: none; } #ui.touch .prompt { padding-left: 18px; }
+.touch .stat { padding: 6px 13px 6px 6px; gap: 9px; } .touch .medal { width: 48px; height: 48px; } .touch .medal b { font-size: 20px; } .touch .head { width: 22px; height: 22px; } .touch .xprow { margin-top: 2px; }
+
+/* Lav skjerm (mobil på tvers): alt strammes inn. */
+@media (max-height: 520px) {
+  .sign { padding: 8px 22px 9px 21px; } .quest h2 { font-size: 19px; } .quest p { font-size: 16px; } .count { margin-top: 3px; } .leash { width: 21px; height: 21px; }
+  .bannerin { padding: 6px 22px 16px; } .banner h2 { font-size: 24px; } .banner p { font-size: 16px; } .banner .new { margin-top: 2px !important; }
+  .card { padding: 8px 16px 9px; } .card b, .card span { font-size: 15px; } .card q { font-size: 18px; margin: 1px 0 2px; }
+  .say { min-height: 96px; padding: 24px 24px 15px; } .speech { font-size: 20px; } .who { font-size: 19px; top: -15px; } [data-who="Forteller"] .speech { font-size: 19px; }
+  .menu:not(.title) { padding: 6px; } .sheet { gap: 9px; padding: 30px 38px 28px; } .felt::after { inset: 15px; } .sheet h2 { font-size: 27px; } .lead { font-size: 17px; } #ui .btn { min-height: 44px; padding: 6px 20px 8px; }
+  .sheet.small .col { flex-flow: row wrap; } .sheet.small { width: min(600px, 100%); } .board { grid-template-columns: 1fr 1fr; column-gap: 30px; } .board div { padding: 5px 0; } .board div:nth-child(2) { border-top: 0; } .board dt { font-size: 17px; } .board dd { font-size: 20px; }
+  .poster { width: 52vw; padding: 14px 38px 14px max(26px, env(safe-area-inset-left)); gap: 9px; } .poster::after { inset: -4px 22px -4px -4px; } .poster h1 { --s: min(11vw, 23vh); } .poster .row { gap: 9px; } #ui .poster .btn { font-size: 17px; padding-inline: 15px; } #ui .poster .main { font-size: 19px; } .best { font-size: 16px; } .film { padding: 20px; gap: 7px; }
+}
+
+@media (max-height: 520px) and (min-width: 600px) { .help .sheet { height: 100%; } .help .row { position: absolute; z-index: 1; right: 36px; top: 28px; } .help .lead { padding-right: 130px !important; } }
+
+/* Stor skjerm: alt vokser litt, så skiltene kan leses fra sofaen. */
+@media (min-width: 1700px) and (min-height: 900px) { .hud, .say, .sheet, .film, .poster .lead, .poster .row, .poster .best { zoom: 1.25; } .bubble { font-size: 20px; max-width: 260px; } }
+
+/* Smal skjerm (mobil på høykant): skiltene stables, tittelen flytter ned. */
+@media (max-width: 760px) and (orientation: portrait) {
+  .top, .touch .top { grid-template-columns: minmax(0, 1fr) auto; gap: 9px; } .right { display: contents; } .pausebtn { grid-area: 1 / 2; }
+  .alert { display: none; grid-area: 2 / 1 / auto / -1; justify-self: start; padding-block: 5px; } .alert.on { display: flex; } .eye { width: 40px; } .centre { grid-area: 3 / 1 / auto / -1; }
+  .sign { max-width: 300px; } .quest h2 { font-size: 21px; }
+  .touch .bot { grid-template-columns: 116px minmax(0, 1fr); grid-template-areas: "card card" "mid mid" ". pad"; gap: 9px; } .touch .pad { grid-template-columns: repeat(4, 50px); }
+  .bot { grid-template-columns: minmax(0, 1fr); grid-template-areas: "card" "mid" "stat" "pad"; gap: 9px; } .bot > .pad { justify-self: end; } #ui:not(.touch) .stat, #ui:not(.touch) .pad, #ui:not(.touch) .card { justify-self: center; } #ui:not(.touch) .kill { width: 62px; } .kname { display: none; }
+  .keys { grid-template-columns: minmax(0, 1fr); } .sheet { padding: 38px 34px 36px; } .sheet h2 { font-size: 32px; } .speech { font-size: 21px; } .say { min-height: 150px; padding-inline: 24px; } [data-who="Forteller"] .speech { padding: 0 0 18px !important; font-size: 20px; }
+  .title { place-items: end stretch; } .poster { width: 100%; justify-content: flex-start; gap: 13px; padding: 40px 26px calc(24px + env(safe-area-inset-bottom)); --c: linear-gradient(#000 0 0) bottom / 100% calc(100% - 11px) no-repeat, conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) top / 24px 12px round no-repeat; }
+  .poster::after { inset: 21px -4px -4px -4px; } .poster h1 { --s: min(23vw, 13.5vh); } .poster .w2 { margin-left: 1.1em; }
+}
+
+/* Rolig modus: ingen fall, risting eller nikking. */
+@media (prefers-reduced-motion: reduce) {
+  #ui *, #ui *::before { transition: none !important; } .banner.on, .toast.on, .card.on, .ready .more, .leash.is-cut svg + svg, .head.gone svg + svg { animation: none !important; } .hurt.on { animation: hurt .6s steps(3); }
+}
+
+/* Beskjeder ligger over knapperaden når vinduet er for smalt til å ha alt på én linje. */
+@media (max-width: 1240px) and (pointer: fine) { .mid { transform: translateY(-104px); } }
