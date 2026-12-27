@@ -182,8 +182,8 @@ kbd.bar { font-size: 0; } kbd.bar::before { content: ""; width: 17px; height: 6p
 .title { padding: 0; place-items: stretch start; }
 .poster { width: 47vw; display: flex; flex-direction: column; justify-content: center; gap: 2.6vh; padding: 34px 48px 34px max(48px, env(safe-area-inset-left)); --c: linear-gradient(#000 0 0) left / calc(100% - 13px) 100% no-repeat, conic-gradient(from 225deg at 100% 50%, #000 90deg, transparent 0) right / 14px 28px no-repeat round; -webkit-mask: var(--c); mask: var(--c); }
 .poster::after { inset: -4px 25px -4px -4px; border-radius: 0; }
-.poster h1 { --s: min(11.6vw, 25vh); font-size: var(--s); line-height: .84; color: var(--cream); text-shadow: .035em .045em 0 var(--deep); letter-spacing: -.01em; }
-.poster h1 > span { display: block; } .poster h1 span span { display: inline-block; transform: rotate(calc((var(--i) - 2) * 1.6deg)) translateY(calc((var(--i) - 2) * (var(--i) - 2) * .012em)); }
+.poster h1 { --s: min(10.4vw, 25vh); font-size: var(--s); line-height: .84; color: var(--cream); text-shadow: .035em .045em 0 var(--deep); letter-spacing: -.01em; }
+.poster h1 > span { display: block; white-space: nowrap; } .poster h1 span span { display: inline-block; transform: rotate(calc((var(--i) - 2) * 1.6deg)) translateY(calc((var(--i) - 2) * (var(--i) - 2) * .012em)); }
 .poster .w2 { font-size: .46em; line-height: .95; margin-left: 1.5em; color: var(--cream); } .poster .w3box { position: relative; width: fit-content; } .w3 { font-size: 1.1em; }
 .poster .claws { position: absolute; right: -4%; top: -6%; height: 122%; color: var(--deep); }
 .best { font-size: 18px; font-weight: 700; color: #ffd98a; }
